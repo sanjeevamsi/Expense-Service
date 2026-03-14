@@ -8,6 +8,7 @@ import com.example.Expense.repository.ExpenseRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.Optional;
 
@@ -60,5 +61,10 @@ public class ExpenseService {
         LocalDate start = startDate != null ? LocalDate.parse(startDate) : LocalDate.now().minusMonths(1);
         LocalDate end = endDate != null ? LocalDate.parse(endDate) : LocalDate.now();
         return expenseRepo.findByUserIdAndExpenseCreatedDateBetween(userIDFromGateway, start, end);
+    }
+
+    public BigDecimal getExpensesInAMonth(String userId, int month, Integer year) {
+        Long userIDFromGateway = Long.parseLong(userId);
+        return expenseRepo.findTotalExpenseOfAMonthByUserIdAndByMonthAndYear(userIDFromGateway, month, year);
     }
 }

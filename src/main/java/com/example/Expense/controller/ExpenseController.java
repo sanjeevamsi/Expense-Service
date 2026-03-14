@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.Optional;
 
 @RestController
@@ -35,9 +36,14 @@ public class ExpenseController {
         return new ResponseEntity<>("Expense deleted successfully", HttpStatus.OK);
     }
 
-    @GetMapping("/expenses/")
+    @GetMapping("/expenses")
     public Optional<Expense> getAllExpense(@RequestHeader("X-User-Id") String userId, @RequestParam(required = false) String startDate, @RequestParam(required = false) String endDate) {
         return expenseService.getAllExpense(userId, startDate, endDate);
+    }
+
+    @GetMapping("/allexpenses")
+    public BigDecimal getTotalExpensesInAMonth(@RequestHeader("X-User-Id") String userId, @RequestParam int month, @RequestParam Integer year) {
+        return expenseService.getExpensesInAMonth(userId, month,year);
     }
 
     @GetMapping("/healthCheck")

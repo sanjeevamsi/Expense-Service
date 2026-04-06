@@ -1,5 +1,6 @@
 package com.example.Expense.controller;
 
+import com.example.Expense.dto.CategoryBreakDownDTO;
 import com.example.Expense.dto.ExpenseDTO;
 import com.example.Expense.model.Expense;
 import com.example.Expense.service.ExpenseService;
@@ -9,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.math.BigDecimal;
+import java.util.List;
 import java.util.Optional;
 
 @RestController
@@ -46,8 +48,18 @@ public class ExpenseController {
         return expenseService.getExpensesInAMonth(userId, month,year);
     }
 
+    @GetMapping("/getWeekExpenses")
+    public BigDecimal getTotalWeeklyExpense(@RequestHeader("X-User-Id") String userId, @RequestParam(required=false) String weekStart, @RequestParam(required=false) String weekEnd) {
+        return expenseService.getGivenWeeklyExpenses(userId, weekStart, weekEnd);
+    }
+
     @GetMapping("/healthCheck")
     public String checkHealth() {
         return "Expense Service is up and running!";
+    }
+
+    @GetMapping("/categoryBreakDown")
+    public List<CategoryBreakDownDTO> getCategoryBreakdown(@RequestHeader("X-User-Id") String userId, @RequestParam int month, @RequestParam(required=false) Integer year) {
+        return expenseService.getCategoryBreakdown(userId, month, year);
     }
 }

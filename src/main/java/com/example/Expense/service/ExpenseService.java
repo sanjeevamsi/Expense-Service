@@ -40,7 +40,6 @@ public class ExpenseService {
         ExpenseCategory category = expenseCategoryRepo.findById(dto.getCategoryID())
                 .orElseThrow(() -> new RuntimeException("Category not found"));
         expense.setExpenseCategory(category);
-        expenseRepo.save(expense);
     }
 
     public void updateExpense(Long id, ExpenseDTO expenseDTO, String userId) {

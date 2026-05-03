@@ -92,10 +92,10 @@ public class ExpenseRepositoryTests {
         expenseCategory.setExpenseCategoryName(expenseCategoryEnum);
         expenseCategory.setDescription("Interest related expenses");
 
-        //Act
+
         ExpenseCategory savedExpenseCategory = expenseRepoCategory.save(expenseCategory);
 
-        //Arrange
+
         Expense expense = new Expense();
         expense.setUserId(1L);
         expense.setAmount(BigDecimal.valueOf(100.00));
@@ -106,10 +106,9 @@ public class ExpenseRepositoryTests {
 
         expenseRepo.deleteById(savedExpense.getId());
 
-        //now check if the expense is deleted or not
-        Expense DeletedExpense = expenseRepo.findById(savedExpense.getId()).orElse(null);
-        //Assert
-        Assertions.assertThat(DeletedExpense).isNull();
 
+        Expense DeletedExpense = expenseRepo.findById(savedExpense.getId()).orElse(null);
+
+        Assertions.assertThat(DeletedExpense).isNull();
     }
 }
